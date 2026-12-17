@@ -1,81 +1,127 @@
 <mxfile host="app.diagrams.net">
   <diagram id="budgetplus" name="Budget+ class diagram">
-    <mxGraphModel dx="1414" dy="743" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1250" pageHeight="800" math="0" shadow="0">
+    <mxGraphModel dx="1414" dy="743" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1490" pageHeight="720" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
+        <mxCell id="otherincome" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="OtherIncome" vertex="1">
+          <mxGeometry height="70" width="240" x="40" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="otherincome_a" parent="otherincome" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="- month: String {unique per user}&lt;br&gt;- amountCents: Integer" vertex="1">
+          <mxGeometry height="44" width="240" y="26" as="geometry" />
+        </mxCell>
         <mxCell id="user" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="User" vertex="1">
-          <mxGeometry height="162" width="280" x="40" y="230" as="geometry" />
+          <mxGeometry height="130" width="270" x="450" y="40" as="geometry" />
         </mxCell>
-        <mxCell id="user_a" parent="user" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="- id: UUID&lt;br&gt;- firebaseUid: String {unique}&lt;br&gt;- email: String [0..1]&lt;br&gt;- monthlyIncomeCents: Integer [0..1]&lt;br&gt;- createdAt: DateTime" vertex="1">
-          <mxGeometry height="100" width="280" y="26" as="geometry" />
+        <mxCell id="user_a" parent="user" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="- id: UUID&lt;br&gt;- firebaseUid: String {unique}&lt;br&gt;- email: String [0..1]&lt;br&gt;- createdAt: DateTime" vertex="1">
+          <mxGeometry height="104" width="270" y="26" as="geometry" />
         </mxCell>
-        <mxCell id="user_l" parent="user" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" value="" vertex="1">
-          <mxGeometry height="8" width="280" y="126" as="geometry" />
+        <mxCell id="incomesource" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="IncomeSource" vertex="1">
+          <mxGeometry height="100" width="240" x="40" y="250" as="geometry" />
         </mxCell>
-        <mxCell id="user_m" parent="user" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="+ planBudget(): BudgetPlan" vertex="1">
-          <mxGeometry height="28" width="280" y="134" as="geometry" />
+        <mxCell id="incomesource_a" parent="incomesource" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="- id: UUID&lt;br&gt;- name: String {unique per user}&lt;br&gt;- createdAt: DateTime" vertex="1">
+          <mxGeometry height="74" width="240" y="26" as="geometry" />
         </mxCell>
         <mxCell id="category" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Category" vertex="1">
-          <mxGeometry height="216" width="330" x="470" y="40" as="geometry" />
+          <mxGeometry height="128" width="270" x="450" y="250" as="geometry" />
         </mxCell>
-        <mxCell id="category_a" parent="category" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="- id: UUID&lt;br&gt;- name: String {unique per user}&lt;br&gt;- kind: CategoryKind&lt;br&gt;- budgetType: BudgetType = FIXED&lt;br&gt;- budgetCents: Integer [0..1]&lt;br&gt;- budgetPercent: Decimal [0..1]&lt;br&gt;- frequencyMonths: Integer = 1&lt;br&gt;- nextDueDate: Date [0..1]" vertex="1">
-          <mxGeometry height="154" width="330" y="26" as="geometry" />
+        <mxCell id="category_a" parent="category" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="- id: UUID&lt;br&gt;- name: String {unique per user}&lt;br&gt;- kind: CategoryKind&lt;br&gt;- frequencyMonths: Integer = 1&lt;br&gt;- nextDueDate: Date [0..1]&lt;br&gt;- createdAt: DateTime" vertex="1">
+          <mxGeometry height="102" width="270" y="26" as="geometry" />
         </mxCell>
-        <mxCell id="category_l" parent="category" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" value="" vertex="1">
-          <mxGeometry height="8" width="330" y="180" as="geometry" />
+        <mxCell id="categorybudget" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="CategoryBudget" vertex="1">
+          <mxGeometry height="128" width="270" x="880" y="250" as="geometry" />
         </mxCell>
-        <mxCell id="category_m" parent="category" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="+ monthlyAmount(incomeCents: Integer): Integer [0..1]" vertex="1">
-          <mxGeometry height="28" width="330" y="188" as="geometry" />
+        <mxCell id="categorybudget_a" parent="categorybudget" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="- month: String {unique per category}&lt;br&gt;- stopped: Boolean = false&lt;br&gt;- budgetType: BudgetType = FIXED&lt;br&gt;- budgetCents: Integer [0..1]&lt;br&gt;- budgetPercentHundredths: Integer [0..1]" vertex="1">
+          <mxGeometry height="102" width="270" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="incomeamount" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="IncomeAmount" vertex="1">
+          <mxGeometry height="70" width="240" x="40" y="480" as="geometry" />
+        </mxCell>
+        <mxCell id="incomeamount_a" parent="incomeamount" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="- month: String {unique per source}&lt;br&gt;- amountCents: Integer" vertex="1">
+          <mxGeometry height="44" width="240" y="26" as="geometry" />
         </mxCell>
         <mxCell id="transaction" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Transaction" vertex="1">
-          <mxGeometry height="162" width="330" x="470" y="470" as="geometry" />
+          <mxGeometry height="150" width="270" x="450" y="480" as="geometry" />
         </mxCell>
-        <mxCell id="transaction_a" parent="transaction" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="- id: UUID&lt;br&gt;- date: Date&lt;br&gt;- description: String&lt;br&gt;- amountCents: Integer&lt;br&gt;- createdAt: DateTime&lt;br&gt;- updatedAt: DateTime" vertex="1">
-          <mxGeometry height="118" width="330" y="26" as="geometry" />
+        <mxCell id="transaction_a" parent="transaction" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="- id: UUID&lt;br&gt;- date: Date&lt;br&gt;- description: String&lt;br&gt;- amountCents: Integer&lt;br&gt;- isOtherIncome: Boolean = false&lt;br&gt;- createdAt: DateTime&lt;br&gt;- updatedAt: DateTime" vertex="1">
+          <mxGeometry height="124" width="270" y="26" as="geometry" />
         </mxCell>
-        <mxCell id="transaction_l" parent="transaction" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" value="" vertex="1">
-          <mxGeometry height="8" width="330" y="144" as="geometry" />
+        <mxCell id="account" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Account" vertex="1">
+          <mxGeometry height="150" width="270" x="880" y="480" as="geometry" />
         </mxCell>
-        <mxCell id="transaction_m" parent="transaction" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="" vertex="1">
-          <mxGeometry height="10" width="330" y="152" as="geometry" />
+        <mxCell id="account_a" parent="account" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="- id: UUID&lt;br&gt;- name: String {unique per user}&lt;br&gt;- type: AccountType&lt;br&gt;- startingBalanceCents: Integer&lt;br&gt;- startDate: Date&lt;br&gt;- closed: Boolean = false&lt;br&gt;- createdAt: DateTime" vertex="1">
+          <mxGeometry height="124" width="270" y="26" as="geometry" />
         </mxCell>
         <mxCell id="kind" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=40;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;html=1;fillColor=#f5f5f5;strokeColor=#666666;" value="«enumeration»&lt;br&gt;CategoryKind" vertex="1">
-          <mxGeometry height="86" width="200" x="880" y="40" as="geometry" />
+          <mxGeometry height="86" width="200" x="1250" y="40" as="geometry" />
         </mxCell>
-        <mxCell id="kind_v" parent="kind" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="BILL&lt;br&gt;EXPENSE" vertex="1">
+        <mxCell id="kind_a" parent="kind" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="BILL&lt;br&gt;EXPENSE" vertex="1">
           <mxGeometry height="46" width="200" y="40" as="geometry" />
         </mxCell>
         <mxCell id="budgettype" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=40;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;html=1;fillColor=#f5f5f5;strokeColor=#666666;" value="«enumeration»&lt;br&gt;BudgetType" vertex="1">
-          <mxGeometry height="104" width="200" x="880" y="170" as="geometry" />
+          <mxGeometry height="100" width="200" x="1250" y="166" as="geometry" />
         </mxCell>
-        <mxCell id="budgettype_v" parent="budgettype" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="FIXED&lt;br&gt;PERCENT_OF_INCOME&lt;br&gt;REMAINDER" vertex="1">
-          <mxGeometry height="64" width="200" y="40" as="geometry" />
+        <mxCell id="budgettype_a" parent="budgettype" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="FIXED&lt;br&gt;PERCENT_OF_INCOME&lt;br&gt;REMAINDER" vertex="1">
+          <mxGeometry height="60" width="200" y="40" as="geometry" />
         </mxCell>
-        <mxCell id="e_owns" edge="1" parent="1" source="user" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endSize=10;startArrow=diamondThin;startFill=1;startSize=14;endArrow=none;exitX=1;exitY=0.25;exitDx=0;exitDy=0;entryX=0;entryY=0.4;entryDx=0;entryDy=0;" target="category" value="">
+        <mxCell id="accounttype" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=40;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;html=1;fillColor=#f5f5f5;strokeColor=#666666;" value="«enumeration»&lt;br&gt;AccountType" vertex="1">
+          <mxGeometry height="100" width="200" x="1250" y="306" as="geometry" />
+        </mxCell>
+        <mxCell id="accounttype_a" parent="accounttype" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="BANK&lt;br&gt;CREDIT_CARD&lt;br&gt;FUND" vertex="1">
+          <mxGeometry height="60" width="200" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="e_other" edge="1" parent="1" source="user" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endSize=10;startArrow=diamondThin;startFill=1;startSize=14;endArrow=none;exitX=0.0;exitY=0.2308;exitDx=0;exitDy=0;entryX=1.0;entryY=0.4286;entryDx=0;entryDy=0;" target="otherincome" value="">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="e_owns_s" connectable="0" parent="e_owns" style="edgeLabel;resizable=0;html=1;align=center;verticalAlign=middle;fontSize=12;fontStyle=1;" value="1" vertex="1">
+        <mxCell id="e_other_s" connectable="0" parent="e_other" style="edgeLabel;resizable=0;html=1;align=center;verticalAlign=middle;fontSize=12;fontStyle=1;" value="1" vertex="1">
           <mxGeometry relative="1" x="-1" as="geometry">
-            <mxPoint x="14" y="-14" as="offset" />
+            <mxPoint x="-14" y="-14" as="offset" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="e_owns_t" connectable="0" parent="e_owns" style="edgeLabel;resizable=0;html=1;align=center;verticalAlign=middle;fontSize=12;fontStyle=1;" value="0..*" vertex="1">
+        <mxCell id="e_other_t" connectable="0" parent="e_other" style="edgeLabel;resizable=0;html=1;align=center;verticalAlign=middle;fontSize=12;fontStyle=1;" value="0..*" vertex="1">
           <mxGeometry relative="1" x="1" as="geometry">
-            <mxPoint x="-22" y="-14" as="offset" />
+            <mxPoint x="22" y="-14" as="offset" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="e_owns_n" connectable="0" parent="e_owns" style="edgeLabel;resizable=0;html=1;align=center;verticalAlign=middle;fontSize=11;" value="owns" vertex="1">
+        <mxCell id="e_other_n" connectable="0" parent="e_other" style="edgeLabel;resizable=0;html=1;align=center;verticalAlign=middle;fontSize=11;" value="also earns" vertex="1">
           <mxGeometry relative="1" as="geometry">
-            <mxPoint y="-10" as="offset" />
+            <mxPoint x="0" y="0" as="offset" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="e_records" edge="1" parent="1" source="user" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endSize=10;startArrow=diamondThin;startFill=1;startSize=14;endArrow=none;exitX=1;exitY=0.75;exitDx=0;exitDy=0;entryX=0;entryY=0.4;entryDx=0;entryDy=0;" target="transaction" value="">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="e_sources" edge="1" parent="1" source="user" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endSize=10;startArrow=diamondThin;startFill=1;startSize=14;endArrow=none;exitX=0.0;exitY=0.5;exitDx=0;exitDy=0;entryX=1.0;entryY=0.3;entryDx=0;entryDy=0;" target="incomesource" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="340" y="105" />
+              <mxPoint x="340" y="280" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_sources_s" connectable="0" parent="e_sources" style="edgeLabel;resizable=0;html=1;align=center;verticalAlign=middle;fontSize=12;fontStyle=1;" value="1" vertex="1">
+          <mxGeometry relative="1" x="-1" as="geometry">
+            <mxPoint x="-14" y="-14" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_sources_t" connectable="0" parent="e_sources" style="edgeLabel;resizable=0;html=1;align=center;verticalAlign=middle;fontSize=12;fontStyle=1;" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="1" as="geometry">
+            <mxPoint x="22" y="-14" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_sources_n" connectable="0" parent="e_sources" style="edgeLabel;resizable=0;html=1;align=center;verticalAlign=middle;fontSize=11;" value="earns from" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_records" edge="1" parent="1" source="user" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endSize=10;startArrow=diamondThin;startFill=1;startSize=14;endArrow=none;exitX=0.0;exitY=0.8077;exitDx=0;exitDy=0;entryX=0.0;entryY=0.2;entryDx=0;entryDy=0;" target="transaction" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="400" y="145" />
+              <mxPoint x="400" y="510" />
+            </Array>
+          </mxGeometry>
         </mxCell>
         <mxCell id="e_records_s" connectable="0" parent="e_records" style="edgeLabel;resizable=0;html=1;align=center;verticalAlign=middle;fontSize=12;fontStyle=1;" value="1" vertex="1">
           <mxGeometry relative="1" x="-1" as="geometry">
-            <mxPoint x="14" y="-14" as="offset" />
+            <mxPoint x="-14" y="-14" as="offset" />
           </mxGeometry>
         </mxCell>
         <mxCell id="e_records_t" connectable="0" parent="e_records" style="edgeLabel;resizable=0;html=1;align=center;verticalAlign=middle;fontSize=12;fontStyle=1;" value="0..*" vertex="1">
@@ -85,10 +131,87 @@
         </mxCell>
         <mxCell id="e_records_n" connectable="0" parent="e_records" style="edgeLabel;resizable=0;html=1;align=center;verticalAlign=middle;fontSize=11;" value="records" vertex="1">
           <mxGeometry relative="1" as="geometry">
-            <mxPoint y="-10" as="offset" />
+            <mxPoint x="0" y="-20" as="offset" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="e_groups" edge="1" parent="1" source="category" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endSize=10;endArrow=open;endFill=0;startArrow=none;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="transaction" value="">
+        <mxCell id="e_owns" edge="1" parent="1" source="user" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endSize=10;startArrow=diamondThin;startFill=1;startSize=14;endArrow=none;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;" target="category" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_owns_s" connectable="0" parent="e_owns" style="edgeLabel;resizable=0;html=1;align=center;verticalAlign=middle;fontSize=12;fontStyle=1;" value="1" vertex="1">
+          <mxGeometry relative="1" x="-1" as="geometry">
+            <mxPoint x="14" y="14" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_owns_t" connectable="0" parent="e_owns" style="edgeLabel;resizable=0;html=1;align=center;verticalAlign=middle;fontSize=12;fontStyle=1;" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="1" as="geometry">
+            <mxPoint x="20" y="-14" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_owns_n" connectable="0" parent="e_owns" style="edgeLabel;resizable=0;html=1;align=center;verticalAlign=middle;fontSize=11;" value="owns" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_holds" edge="1" parent="1" source="user" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endSize=10;startArrow=diamondThin;startFill=1;startSize=14;endArrow=none;exitX=1.0;exitY=0.5;exitDx=0;exitDy=0;entryX=1.0;entryY=0.2;entryDx=0;entryDy=0;" target="account" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1200" y="105" />
+              <mxPoint x="1200" y="510" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_holds_s" connectable="0" parent="e_holds" style="edgeLabel;resizable=0;html=1;align=center;verticalAlign=middle;fontSize=12;fontStyle=1;" value="1" vertex="1">
+          <mxGeometry relative="1" x="-1" as="geometry">
+            <mxPoint x="14" y="-14" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_holds_t" connectable="0" parent="e_holds" style="edgeLabel;resizable=0;html=1;align=center;verticalAlign=middle;fontSize=12;fontStyle=1;" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="1" as="geometry">
+            <mxPoint x="22" y="-14" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_holds_n" connectable="0" parent="e_holds" style="edgeLabel;resizable=0;html=1;align=center;verticalAlign=middle;fontSize=11;" value="holds" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="12.5" y="150" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_budgets" edge="1" parent="1" source="category" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endSize=10;startArrow=diamondThin;startFill=1;startSize=14;endArrow=none;exitX=1.0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.0;entryY=0.5;entryDx=0;entryDy=0;" target="categorybudget" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_budgets_s" connectable="0" parent="e_budgets" style="edgeLabel;resizable=0;html=1;align=center;verticalAlign=middle;fontSize=12;fontStyle=1;" value="1" vertex="1">
+          <mxGeometry relative="1" x="-1" as="geometry">
+            <mxPoint x="14" y="-14" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_budgets_t" connectable="0" parent="e_budgets" style="edgeLabel;resizable=0;html=1;align=center;verticalAlign=middle;fontSize=12;fontStyle=1;" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="1" as="geometry">
+            <mxPoint x="-22" y="-14" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_budgets_n" connectable="0" parent="e_budgets" style="edgeLabel;resizable=0;html=1;align=center;verticalAlign=middle;fontSize=11;" value="budgeted by" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_amounts" edge="1" parent="1" source="incomesource" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endSize=10;startArrow=diamondThin;startFill=1;startSize=14;endArrow=none;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;" target="incomeamount" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_amounts_s" connectable="0" parent="e_amounts" style="edgeLabel;resizable=0;html=1;align=center;verticalAlign=middle;fontSize=12;fontStyle=1;" value="1" vertex="1">
+          <mxGeometry relative="1" x="-1" as="geometry">
+            <mxPoint x="14" y="14" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_amounts_t" connectable="0" parent="e_amounts" style="edgeLabel;resizable=0;html=1;align=center;verticalAlign=middle;fontSize=12;fontStyle=1;" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="1" as="geometry">
+            <mxPoint x="20" y="-14" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_amounts_n" connectable="0" parent="e_amounts" style="edgeLabel;resizable=0;html=1;align=center;verticalAlign=middle;fontSize=11;" value="pays" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_groups" edge="1" parent="1" source="category" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endSize=10;startArrow=none;endArrow=open;endFill=0;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;" target="transaction" value="">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="e_groups_s" connectable="0" parent="e_groups" style="edgeLabel;resizable=0;html=1;align=center;verticalAlign=middle;fontSize=12;fontStyle=1;" value="0..1" vertex="1">
@@ -103,7 +226,90 @@
         </mxCell>
         <mxCell id="e_groups_n" connectable="0" parent="e_groups" style="edgeLabel;resizable=0;html=1;align=center;verticalAlign=middle;fontSize=11;" value="groups" vertex="1">
           <mxGeometry relative="1" as="geometry">
-            <mxPoint x="28" as="offset" />
+            <mxPoint x="0" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_deposits" edge="1" parent="1" source="incomesource" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endSize=10;startArrow=none;endArrow=open;endFill=0;exitX=1.0;exitY=0.75;exitDx=0;exitDy=0;entryX=0.0;entryY=0.6667;entryDx=0;entryDy=0;" target="transaction" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="340" y="325" />
+              <mxPoint x="340" y="580" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_deposits_s" connectable="0" parent="e_deposits" style="edgeLabel;resizable=0;html=1;align=center;verticalAlign=middle;fontSize=12;fontStyle=1;" value="0..1" vertex="1">
+          <mxGeometry relative="1" x="-1" as="geometry">
+            <mxPoint x="22" y="-14" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_deposits_t" connectable="0" parent="e_deposits" style="edgeLabel;resizable=0;html=1;align=center;verticalAlign=middle;fontSize=12;fontStyle=1;" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="1" as="geometry">
+            <mxPoint x="-24" y="-14" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_deposits_n" connectable="0" parent="e_deposits" style="edgeLabel;resizable=0;html=1;align=center;verticalAlign=middle;fontSize=11;" value="deposits" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_contains" edge="1" parent="1" source="account" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endSize=10;startArrow=none;endArrow=open;endFill=0;exitX=0.0;exitY=0.2667;exitDx=0;exitDy=0;entryX=1.0;entryY=0.2667;entryDx=0;entryDy=0;" target="transaction" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_contains_s" connectable="0" parent="e_contains" style="edgeLabel;resizable=0;html=1;align=center;verticalAlign=middle;fontSize=12;fontStyle=1;" value="1" vertex="1">
+          <mxGeometry relative="1" x="-1" as="geometry">
+            <mxPoint x="-12" y="-14" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_contains_t" connectable="0" parent="e_contains" style="edgeLabel;resizable=0;html=1;align=center;verticalAlign=middle;fontSize=12;fontStyle=1;" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="1" as="geometry">
+            <mxPoint x="24" y="-14" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_contains_n" connectable="0" parent="e_contains" style="edgeLabel;resizable=0;html=1;align=center;verticalAlign=middle;fontSize=11;" value="contains" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_transfers" edge="1" parent="1" source="account" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endSize=10;startArrow=none;endArrow=open;endFill=0;exitX=0.0;exitY=0.7333;exitDx=0;exitDy=0;entryX=1.0;entryY=0.7333;entryDx=0;entryDy=0;" target="transaction" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_transfers_s" connectable="0" parent="e_transfers" style="edgeLabel;resizable=0;html=1;align=center;verticalAlign=middle;fontSize=12;fontStyle=1;" value="0..1" vertex="1">
+          <mxGeometry relative="1" x="-1" as="geometry">
+            <mxPoint x="-20" y="-14" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_transfers_t" connectable="0" parent="e_transfers" style="edgeLabel;resizable=0;html=1;align=center;verticalAlign=middle;fontSize=12;fontStyle=1;" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="1" as="geometry">
+            <mxPoint x="24" y="-14" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_transfers_n" connectable="0" parent="e_transfers" style="edgeLabel;resizable=0;html=1;align=center;verticalAlign=middle;fontSize=11;" value="receives transfer" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_buckets" edge="1" parent="1" source="account" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endSize=10;startArrow=none;endArrow=open;endFill=0;exitX=1.0;exitY=0.6667;exitDx=0;exitDy=0;entryX=0.7037;entryY=1.0;entryDx=0;entryDy=0;" target="account" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1200" y="580" />
+              <mxPoint x="1200" y="670" />
+              <mxPoint x="1070" y="670" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_buckets_s" connectable="0" parent="e_buckets" style="edgeLabel;resizable=0;html=1;align=center;verticalAlign=middle;fontSize=12;fontStyle=1;" value="0..1" vertex="1">
+          <mxGeometry relative="1" x="-1" as="geometry">
+            <mxPoint x="22" y="-14" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_buckets_t" connectable="0" parent="e_buckets" style="edgeLabel;resizable=0;html=1;align=center;verticalAlign=middle;fontSize=12;fontStyle=1;" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="1" as="geometry">
+            <mxPoint x="-20" y="14" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_buckets_n" connectable="0" parent="e_buckets" style="edgeLabel;resizable=0;html=1;align=center;verticalAlign=middle;fontSize=11;" value="has buckets" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="-52" y="0" as="offset" />
           </mxGeometry>
         </mxCell>
       </root>
